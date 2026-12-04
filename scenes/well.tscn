@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cfuwl6li2ckn7"]
+
+[ext_resource type="Script" uid="uid://c1fs4v7q1kh1m" path="res://well.gd" id="1_rgtmi"]
+[ext_resource type="Texture2D" uid="uid://q3gxg7b6004q" path="res://assets/well.png" id="2_dgxn0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(97, 73)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(80, 72)
+
+[node name="well" type="Area2D" unique_id=932770188]
+script = ExtResource("1_rgtmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=666387951]
+z_index = -1
+scale = Vector2(2, 2)
+texture = ExtResource("2_dgxn0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1680669108]
+position = Vector2(8.5, 3.5)
+shape = SubResource("RectangleShape2D_3cfvr")
+
+[node name="Label" type="Label" parent="." unique_id=716556663]
+offset_left = 11.0
+offset_top = -33.0
+offset_right = 51.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 11
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=787821453]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=740412007]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_mel2l")

@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://3md6kgri2liv"]
+
+[ext_resource type="Script" uid="uid://dj01sgeysbw6s" path="res://scenes/seed_shop.gd" id="1_6axdv"]
+[ext_resource type="Texture2D" uid="uid://byxu0u3prfyqh" path="res://assets/house and seed shop.png" id="1_lp14s"]
+[ext_resource type="Texture2D" uid="uid://8qprx1xveej7" path="res://assets/shop.png" id="2_6axdv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(35.3125, 39.999996)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6axdv"]
+font_size = 9
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(28.5, 24.859375)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mel2l"]
+atlas = ExtResource("2_6axdv")
+region = Rect2(441.70578, 267.31052, 115.69388, 52.24884)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfvr"]
+atlas = ExtResource("2_6axdv")
+region = Rect2(442.54254, 425.18076, 114.27783, 50.120667)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxoxb"]
+atlas = ExtResource("2_6axdv")
+region = Rect2(538.7952, 37.715946, 42.40979, 44.341366)
+
+[node name="seed_shop" type="Area2D" unique_id=711898841]
+scale = Vector2(4, 4)
+script = ExtResource("1_6axdv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=916097435]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_lp14s")
+region_enabled = true
+region_rect = Rect2(0, 40.594204, 40, 39.405796)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558870938]
+position = Vector2(0.375, 0.25000024)
+scale = Vector2(0.8, 0.8)
+shape = SubResource("RectangleShape2D_mel2l")
+
+[node name="Label" type="Label" parent="." unique_id=946168535]
+offset_left = 12.75
+offset_top = -4.2500005
+offset_right = 41.0
+offset_bottom = 18.75
+scale = Vector2(0.4, 0.4)
+theme_override_font_sizes/font_size = 9
+label_settings = SubResource("LabelSettings_6axdv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=836364288]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=416039294]
+position = Vector2(0.25, -3.4296875)
+shape = SubResource("RectangleShape2D_3cfvr")
+
+[node name="ShopUI" type="CanvasLayer" parent="." unique_id=959512323]
+process_mode = 3
+
+[node name="BlurBackground" type="ColorRect" parent="ShopUI" unique_id=1326561155]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5921569)
+
+[node name="ShopPanel" type="TextureRect" parent="ShopUI" unique_id=1519271213]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.0
+offset_top = -281.0
+offset_right = 262.0
+offset_bottom = 281.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_6axdv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SeedButton" type="Button" parent="ShopUI/ShopPanel" unique_id=1004749605]
+layout_mode = 0
+offset_left = 404.0
+offset_top = 246.0
+offset_right = 527.0
+offset_bottom = 306.0
+icon = SubResource("AtlasTexture_mel2l")
+flat = true
+
+[node name="FertilizerButton" type="Button" parent="ShopUI/ShopPanel" unique_id=138716978]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 393.0
+offset_right = 527.0
+offset_bottom = 451.0
+icon = SubResource("AtlasTexture_3cfvr")
+flat = true
+
+[node name="CloseButton" type="Button" parent="ShopUI/ShopPanel" unique_id=979496469]
+layout_mode = 0
+offset_left = 495.0
+offset_top = 30.0
+offset_right = 545.0
+offset_bottom = 82.0
+icon = SubResource("AtlasTexture_lxoxb")
+flat = true

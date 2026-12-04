@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b8osgfy5ty64v"]
+
+[ext_resource type="Script" uid="uid://dr0tqa10jrycw" path="res://bucket.gd" id="1_8abas"]
+[ext_resource type="Texture2D" uid="uid://66cfhye2uv4b" path="res://assets/water bucket.png" id="2_8t71x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(31, 33)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cfvr"]
+size = Vector2(23, 28)
+
+[node name="bucket" type="Area2D" unique_id=831547277]
+script = ExtResource("1_8abas")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1673828190]
+texture = ExtResource("2_8t71x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=768500219]
+position = Vector2(-3.5, 8.5)
+shape = SubResource("RectangleShape2D_mel2l")
+
+[node name="Label" type="Label" parent="." unique_id=398398823]
+offset_left = -18.0
+offset_top = -19.0
+offset_right = 22.0
+offset_bottom = 9.0
+theme_override_font_sizes/font_size = 11
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=700481748]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=680662140]
+position = Vector2(0.5, 6)
+shape = SubResource("RectangleShape2D_3cfvr")

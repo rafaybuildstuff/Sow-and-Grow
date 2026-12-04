@@ -294,7 +294,7 @@ height = 52.0
 [node name="player" type="CharacterBody2D" unique_id=1441497621]
 script = ExtResource("1_3vyb7")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=990281367]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=990281367 groups=["player"]]
 sprite_frames = SubResource("SpriteFrames_yqjtg")
 animation = &"down idle"
 
