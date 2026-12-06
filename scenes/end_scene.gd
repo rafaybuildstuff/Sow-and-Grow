@@ -101,7 +101,7 @@ func _build_end_ui() -> void:
 	_content_box.add_child(title)
 
 	var story := Label.new()
-	story.text = "From one free starter seed and a rusty bucket, we turned Grandpa's old patch of dirt into a real hustle—and finally saved up enough to buy that brand-new laptop!"
+	story.text = "From one free starter seed and a rusty bucket, we turned Grandpa's old patch of dirt into a real hustle and finally saved up enough to buy that brand new laptop!"
 	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	story.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	story.add_theme_font_size_override("font_size", 18)
@@ -109,7 +109,7 @@ func _build_end_ui() -> void:
 	_content_box.add_child(story)
 
 	var note := Label.new()
-	note.text = "(This idea was not copied—it was originally made by us!)"
+	note.text = "This idea was definately original, made by me ;)"
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.add_theme_font_size_override("font_size", 14)

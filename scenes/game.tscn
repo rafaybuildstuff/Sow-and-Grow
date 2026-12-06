@@ -591,6 +591,7 @@ label_settings = SubResource("LabelSettings_mel2l")
 script = ExtResource("17_rysoc")
 
 [node name="bg" type="AudioStreamPlayer2D" parent="." unique_id=386326034]
+position = Vector2(-16, 0)
 stream = ExtResource("18_ssvqc")
 volume_db = -15.0
 autoplay = true
