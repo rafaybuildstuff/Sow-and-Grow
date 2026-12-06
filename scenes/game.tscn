@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b8osgfy5ty64v" path="res://scenes/bucket.tscn" id="5_p57ef"]
 [ext_resource type="Texture2D" uid="uid://dd1mwqtv54rg0" path="res://assets/New Piskel.png" id="6_dinhu"]
 [ext_resource type="PackedScene" uid="uid://cfuwl6li2ckn7" path="res://scenes/well.tscn" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://ba8i1xdowc2b3" path="res://assets/cats.png" id="7_ca42v"]
 [ext_resource type="Script" uid="uid://clod50ymulxmp" path="res://scenes/hud.gd" id="7_gee14"]
 [ext_resource type="Texture2D" uid="uid://di7nhanb2y5pn" path="res://assets/seeds and fertilizer.png" id="7_u5sy4"]
 [ext_resource type="Texture2D" uid="uid://cuijce5dhptbo" path="res://assets/shopkeeper.png" id="8_vtaks"]
@@ -15,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://dotspcgwx8jf8" path="res://scenes/farm_plot.tscn" id="13_kvuet"]
 [ext_resource type="Texture2D" uid="uid://cf6esiotkfbti" path="res://assets/hudss.png" id="13_trtic"]
 [ext_resource type="Script" uid="uid://drkpwgxnuawqc" path="res://scenes/intro_cutscene.gd" id="15_ir15t"]
+[ext_resource type="Script" uid="uid://dngaytwjj3e48" path="res://scenes/end_scene.gd" id="17_rysoc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbhrr"]
 texture = ExtResource("1_yqjtg")
@@ -81,6 +83,12 @@ size = Vector2(38.1772, 38.177193)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w2f55"]
 size = Vector2(363, 23)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_73gsv"]
+size = Vector2(117, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07ajx"]
+size = Vector2(10, 319)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_mel2l"]
 atlas = ExtResource("7_u5sy4")
 region = Rect2(0, 0, 40, 47.197388)
@@ -96,12 +104,6 @@ region = Rect2(0, 43.31347, 40, 36.68653)
 [sub_resource type="AtlasTexture" id="AtlasTexture_udj8g"]
 atlas = ExtResource("13_trtic")
 region = Rect2(0, 0, 40, 42.120003)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_73gsv"]
-size = Vector2(117, 10)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_07ajx"]
-size = Vector2(10, 319)
 
 [node name="game" type="Node2D" unique_id=2006444191]
 
@@ -226,6 +228,46 @@ region_rect = Rect2(1.0007095, 1.0630093, 38.097366, 37.90319)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="extras/frecsssss bbb" unique_id=65365581]
 position = Vector2(-535.5, 228.5)
 shape = SubResource("RectangleShape2D_w2f55")
+
+[node name="ffbb" type="StaticBody2D" parent="extras" unique_id=1974480346]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="extras/ffbb" unique_id=1481679958]
+position = Vector2(-421, -98)
+shape = SubResource("RectangleShape2D_73gsv")
+
+[node name="ffbb2" type="StaticBody2D" parent="extras" unique_id=1397918711]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="extras/ffbb2" unique_id=923946488]
+position = Vector2(-658, -100)
+shape = SubResource("RectangleShape2D_73gsv")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="extras" unique_id=401911949]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="extras/StaticBody2D2" unique_id=609388631]
+position = Vector2(-357, 56.5)
+shape = SubResource("RectangleShape2D_07ajx")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="extras" unique_id=834417648]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="extras/StaticBody2D3" unique_id=506758452]
+position = Vector2(-716, 56.5)
+shape = SubResource("RectangleShape2D_07ajx")
+
+[node name="Cats" type="Sprite2D" parent="extras" unique_id=269263816]
+z_index = -1
+position = Vector2(-679, -373)
+scale = Vector2(0.7222222, 0.7222222)
+texture = ExtResource("7_ca42v")
+region_enabled = true
+region_rect = Rect2(0, 43.349533, 40, 36.650467)
+
+[node name="Cats2" type="Sprite2D" parent="extras" unique_id=2144734145]
+z_index = -1
+position = Vector2(-636, -371)
+scale = Vector2(0.5750004, 0.5977275)
+texture = ExtResource("7_ca42v")
+region_enabled = true
+region_rect = Rect2(0, 0, 40, 44.04775)
 
 [node name="buckets" type="Node" parent="." unique_id=1671512137]
 
@@ -533,26 +575,5 @@ offset_right = 843.0
 offset_bottom = 614.0
 autowrap_mode = 2
 
-[node name="ffbb" type="StaticBody2D" parent="." unique_id=1974480346]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ffbb" unique_id=1481679958]
-position = Vector2(-421, -98)
-shape = SubResource("RectangleShape2D_73gsv")
-
-[node name="ffbb2" type="StaticBody2D" parent="." unique_id=1397918711]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ffbb2" unique_id=923946488]
-position = Vector2(-658, -100)
-shape = SubResource("RectangleShape2D_73gsv")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=401911949]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=609388631]
-position = Vector2(-357, 56.5)
-shape = SubResource("RectangleShape2D_07ajx")
-
-[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=834417648]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=506758452]
-position = Vector2(-716, 56.5)
-shape = SubResource("RectangleShape2D_07ajx")
+[node name="EndScene" type="Node" parent="." unique_id=39458612]
+script = ExtResource("17_rysoc")
