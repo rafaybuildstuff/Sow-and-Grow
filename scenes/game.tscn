@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://cf6esiotkfbti" path="res://assets/hudss.png" id="13_trtic"]
 [ext_resource type="Script" uid="uid://drkpwgxnuawqc" path="res://scenes/intro_cutscene.gd" id="15_ir15t"]
 [ext_resource type="Script" uid="uid://dngaytwjj3e48" path="res://scenes/end_scene.gd" id="17_rysoc"]
+[ext_resource type="AudioStream" uid="uid://bu5pbhkw3thln" path="res://music'/bgggg.mp3" id="18_ssvqc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lbhrr"]
 texture = ExtResource("1_yqjtg")
@@ -104,6 +105,9 @@ region = Rect2(0, 43.31347, 40, 36.68653)
 [sub_resource type="AtlasTexture" id="AtlasTexture_udj8g"]
 atlas = ExtResource("13_trtic")
 region = Rect2(0, 0, 40, 42.120003)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mel2l"]
+font_size = 12
 
 [node name="game" type="Node2D" unique_id=2006444191]
 
@@ -575,5 +579,18 @@ offset_right = 843.0
 offset_bottom = 614.0
 autowrap_mode = 2
 
+[node name="Label" type="Label" parent="IntroCutscene" unique_id=1516788313]
+offset_left = 807.0
+offset_top = 608.0
+offset_right = 848.0
+offset_bottom = 627.0
+text = "[Enter]"
+label_settings = SubResource("LabelSettings_mel2l")
+
 [node name="EndScene" type="Node" parent="." unique_id=39458612]
 script = ExtResource("17_rysoc")
+
+[node name="bg" type="AudioStreamPlayer2D" parent="." unique_id=386326034]
+stream = ExtResource("18_ssvqc")
+volume_db = -15.0
+autoplay = true

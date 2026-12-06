@@ -3,8 +3,10 @@ extends CharacterBody2D
 enum BucketState { NONE, EMPTY, FULL }
 
 @export var speed: float = 160.0
+@export var double_tap_window: float = 0.55
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var dig_sound: AudioStreamPlayer2D = get_node_or_null("DigSound") as AudioStreamPlayer2D
 
 var facing_dir: String = "down"
 var bucket_state: BucketState = BucketState.NONE
@@ -13,6 +15,9 @@ var has_shoval: bool = false
 var nearby_bucket: Node = null
 var nearby_well: Node = null
 var nearby_shop: Node = null
+
+var _last_click_time: float = -10.0
+var _was_mouse_pressed: bool = false
 
 func _ready() -> void:
 	add_to_group("player")
@@ -24,6 +29,19 @@ func _physics_process(_delta: float) -> void:
 		if has_shoval:
 			bucket_state = BucketState.NONE
 		_update_animation(velocity != Vector2.ZERO)
+
+	var mouse_down := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if mouse_down and not _was_mouse_pressed:
+		if has_shoval:
+			var now: float = Time.get_ticks_msec() / 1000.0
+			if now - _last_click_time <= double_tap_window:
+				if dig_sound != null and dig_sound.stream != null:
+					dig_sound.pitch_scale = randf_range(0.95, 1.05)
+					dig_sound.play()
+				_last_click_time = -10.0
+			else:
+				_last_click_time = now
+	_was_mouse_pressed = mouse_down
 
 	if Input.is_action_just_pressed("interact"):
 		if nearby_shop != null and nearby_shop.has_method("open_shop"):
@@ -85,11 +103,20 @@ func _handle_bucket_interact() -> void:
 
 func fill_bucket() -> void:
 	if bucket_state == BucketState.EMPTY:
+		var sfx: Node = find_child("fill_bucket_sound", true, false)
+		if sfx == null:
+			sfx = find_child("FillSound", true, false)
+		if sfx == null and nearby_well != null:
+			sfx = nearby_well.find_child("FillSound", true, false)
+		if sfx != null and sfx.has_method("play"):
+			sfx.play()
+
 		if nearby_well != null:
 			if nearby_well.has_method("fill_bucket"):
 				nearby_well.fill_bucket()
 			elif nearby_well.has_method("use_well"):
 				nearby_well.use_well(self)
+
 		bucket_state = BucketState.FULL
 		_update_animation(false)
 

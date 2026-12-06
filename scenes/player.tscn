@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://buu6g1c0p8qcf" path="res://assets/player moving.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dp2ipxtlsud81" path="res://assets/player water moving.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://0xnc61rsf1d4" path="res://assets/player digging.png" id="4_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://ejg4eq3h8e3s" path="res://music'/digging.mp3" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://5c4qmw438du8" path="res://music'/water.mp3" id="6_tuyoq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("2_dqkch")
@@ -370,3 +372,11 @@ animation = &"walking down with shoval"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=740045618]
 position = Vector2(-1, 0)
 shape = SubResource("CapsuleShape2D_lnu2h")
+
+[node name="DigSound" type="AudioStreamPlayer2D" parent="." unique_id=853268949]
+stream = ExtResource("5_qlg0r")
+volume_db = 4.0
+
+[node name="FillSound" type="AudioStreamPlayer2D" parent="." unique_id=1975485026]
+stream = ExtResource("6_tuyoq")
+volume_db = 4.0
