@@ -8,11 +8,19 @@ MAIN SCENE :
 
 CONTROLS :
    
-Move	                   : WASD / Arrow Keys
-Toggle Shovel	           : Q
-Dig Plot	               : Double-Click Left Mouse
+Move: WASD / Arrow Keys
+Toggle Shovel: Q
+Dig Plot: Double-Click Left Mouse
 Interact / Plant / Harvest : E
-Fertilize Crop	           : Z
-Sell Crops	               : F
-Next Intro Line	           : E / Enter
-Skip Intro	               : Esc
+Fertilize Crop: Z
+Sell Crops: F
+Next Intro Line: E / Enter
+Skip Intro: Esc
+
+<img width="332" height="272" alt="seeded" src="https://github.com/user-attachments/assets/fb5b5d80-382c-4546-b2cc-8ddaf051c441" />
+<img width="216" height="147" alt="hud" src="https://github.com/user-attachments/assets/0b22aa41-564f-43df-9bc9-f0fac8216e39" />
+<img width="253" height="183" alt="growing" src="https://github.com/user-attachments/assets/aee4beb6-d090-4a35-a7b9-a1fc34bcb5b0" />
+<img width="264" height="228" alt="done" src="https://github.com/user-attachments/assets/ff4ae0b9-75b9-4248-847c-f2cf7a00e82e" />
+
+
+
