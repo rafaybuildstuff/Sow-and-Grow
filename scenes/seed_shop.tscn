@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://8qprx1xveej7" path="res://assets/shop.png" id="2_6axdv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
-size = Vector2(35.3125, 39.999996)
+size = Vector2(45.625, 39.999996)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6axdv"]
 font_size = 9
@@ -25,7 +25,7 @@ region = Rect2(442.54254, 425.18076, 114.27783, 50.120667)
 atlas = ExtResource("2_6axdv")
 region = Rect2(538.7952, 37.715946, 42.40979, 44.341366)
 
-[node name="seed_shop" type="Area2D" unique_id=711898841]
+[node name="seed_shop" type="Area2D" unique_id=1523420259]
 scale = Vector2(4, 4)
 script = ExtResource("1_6axdv")
 
@@ -36,7 +36,7 @@ region_enabled = true
 region_rect = Rect2(0, 40.594204, 40, 39.405796)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1558870938]
-position = Vector2(0.375, 0.25000024)
+position = Vector2(4.4999995, 0.25000024)
 scale = Vector2(0.8, 0.8)
 shape = SubResource("RectangleShape2D_mel2l")
 

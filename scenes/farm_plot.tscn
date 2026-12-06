@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dotspcgwx8jf8"]
+
+[ext_resource type="Texture2D" uid="uid://hvmtwnldmqqi" path="res://assets/farm tiles.png" id="1_nnlth"]
+[ext_resource type="Script" uid="uid://7xrx8mgaqsky" path="res://scenes/farm_plot.gd" id="1_ujws6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujws6"]
+atlas = ExtResource("1_nnlth")
+region = Rect2(40, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52ljm"]
+atlas = ExtResource("1_nnlth")
+region = Rect2(0, 0, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52obr"]
+atlas = ExtResource("1_nnlth")
+region = Rect2(40, 40, 40, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65hbi"]
+atlas = ExtResource("1_nnlth")
+region = Rect2(0, 40, 40, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qhude"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ujws6")
+}],
+"loop": 1,
+"name": &"dirt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52ljm")
+}],
+"loop": 1,
+"name": &"grass",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52obr")
+}],
+"loop": 1,
+"name": &"grown",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_65hbi")
+}],
+"loop": 1,
+"name": &"seeded",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mel2l"]
+size = Vector2(40, 40)
+
+[node name="farm_plot" type="Area2D" unique_id=1147170619]
+z_index = -1
+script = ExtResource("1_ujws6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=363662815]
+sprite_frames = SubResource("SpriteFrames_qhude")
+animation = &"grass"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=417582676]
+shape = SubResource("RectangleShape2D_mel2l")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=781898943]
+offset_left = -21.0
+offset_top = -38.0
+offset_right = 19.0
+offset_bottom = -15.0
