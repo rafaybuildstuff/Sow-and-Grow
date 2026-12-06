@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Sow and Grow"
+run/main_scene="uid://ca34t0og8p2m5"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
