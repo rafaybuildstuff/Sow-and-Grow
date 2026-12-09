@@ -6,6 +6,7 @@ extends Node2D
 var cam: Camera2D = null
 var ui_layer: CanvasLayer = null
 var dialogue_label: Label = null
+var _enter_hint: Label = null
 
 var _player: Node = null
 var _player_cam: Camera2D = null
@@ -22,6 +23,7 @@ func _ready() -> void:
 		dialogue_label = ui_layer.find_child("DialogueLabel", true, false) as Label
 		if dialogue_label == null:
 			dialogue_label = ui_layer.find_child("Label", true, false) as Label
+		call_deferred("_create_enter_hint")
 
 	if not play_on_start:
 		if ui_layer != null:
@@ -29,6 +31,42 @@ func _ready() -> void:
 		return
 
 	call_deferred("_start_intro")
+
+func _create_enter_hint() -> void:
+	if ui_layer == null:
+		return
+
+	var panel: Control = ui_layer.find_child("PanelContainer", true, false) as Control
+	if panel == null:
+		panel = ui_layer.find_child("Panel", true, false) as Control
+
+	_enter_hint = Label.new()
+	_enter_hint.text = "[Enter]"
+	_enter_hint.add_theme_font_size_override("font_size", 11)
+	_enter_hint.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85, 0.85))
+	_enter_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_enter_hint.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+
+	ui_layer.add_child(_enter_hint)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+	if not is_instance_valid(_enter_hint):
+		return
+
+	var hint_size: Vector2 = _enter_hint.get_combined_minimum_size()
+	if panel != null and is_instance_valid(panel):
+		var rect: Rect2 = panel.get_global_rect()
+		_enter_hint.position = Vector2(
+			rect.end.x - hint_size.x - 10.0,
+			rect.end.y - hint_size.y - 8.0
+		)
+	else:
+		var vp_size: Vector2 = get_viewport().get_visible_rect().size
+		_enter_hint.position = Vector2(
+			vp_size.x - hint_size.x - 16.0,
+			vp_size.y - hint_size.y - 10.0
+		)
 
 func _find_target_pos(keywords: Array[String], fallback: Vector2) -> Vector2:
 	var root: Node = get_tree().current_scene
