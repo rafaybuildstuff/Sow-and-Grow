@@ -17,6 +17,9 @@ Sell Crops: F
 Next Intro Line: E / Enter
 Skip Intro: Esc
 
+NOTE: The last reviewer requested changes he said "Player movement isn't working with WASD — the farmer stays in place and can't move around the farm or reach the well, plots, or shop."
+but there were introductiion lines that appear when you open the game and you can click enter to move forward with them after the intro you are free to move and play, I have wriiten "enter" beside the intro note now, thank you very much :)
+
 <img width="332" height="272" alt="seeded" src="https://github.com/user-attachments/assets/fb5b5d80-382c-4546-b2cc-8ddaf051c441" />
 <img width="216" height="147" alt="hud" src="https://github.com/user-attachments/assets/0b22aa41-564f-43df-9bc9-f0fac8216e39" />
 <img width="253" height="183" alt="growing" src="https://github.com/user-attachments/assets/aee4beb6-d090-4a35-a7b9-a1fc34bcb5b0" />
